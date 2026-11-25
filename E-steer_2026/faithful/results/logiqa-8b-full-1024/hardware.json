@@ -1,0 +1,34 @@
+{
+  "hardware": {
+    "cuda": true,
+    "torch": "2.2.1+cu121",
+    "ram_gb": 540.527435776,
+    "n_gpus": 1,
+    "name": "NVIDIA L40S",
+    "vram_bytes": 47676129280,
+    "cc": [
+      8,
+      9
+    ]
+  },
+  "requested_tier": "qwen3-8b",
+  "chosen_tier": "qwen3-8b",
+  "recommendation": {
+    "tier": "qwen3-8b",
+    "model_name": "Qwen/Qwen3-8B",
+    "dtype": "bfloat16",
+    "batch_size": 16,
+    "fits": true,
+    "paper_faithful": true,
+    "candidates": [
+      {
+        "tier": "qwen3-8b",
+        "dtype": "bfloat16",
+        "need_gb": 21.029235323,
+        "vram_gb": 47.67612928,
+        "fits": true
+      }
+    ],
+    "warnings": []
+  }
+}

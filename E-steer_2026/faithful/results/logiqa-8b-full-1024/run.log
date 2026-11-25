@@ -1,0 +1,163 @@
+[09:39:14] run dir: /home/hbutt/e-steer-assets/results/logiqa-8b-full-1024  profile=logiqa-1024  stages=['preflight', 'features', 'calibrate', 'llm', 'validation', 'report']
+[09:39:14] hardware: NVIDIA L40S, 47.7 GB, compute capability 8.9, native bf16: True, RAM 541 GB
+[09:39:14]   qwen3-8b    bfloat16  needs  21.0 GB  (fits in 47.7 GB)
+[09:39:14]   -> qwen3-8b / bfloat16 / batch 16  [paper's model]
+[09:39:14] model: Qwen/Qwen3-8B (bfloat16), layer 17, SAE Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50, batch 16, tier qwen3-8b
+[09:39:14] preflight:
+[09:39:17]   [              ok] gpu                                                       NVIDIA L40S, 47.7 GB (needs >= 21.0 GB for Qwen/Qwen3-8B in bfloat16)
+[09:39:17]   [              ok] model cache disk                                          /home/hbutt/e-steer-assets/huggingface: 67391 GB free reported by the filesystem; ~20.0 GB needed (DSMLP quotas may be lower than the filesystem shows; see README)
+[09:39:17]   [              ok] network: huggingface.co                                   Local caches are needed when the hub is offline
+[09:39:17]   [              ok] model config Qwen/Qwen3-8B                                36 layers, hidden 4096
+[09:39:17]   [     substituted] SAE Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50/layer17.sae.pt  Qwen-Scope stand-in for the paper's SAE
+[09:39:17]   [              ok] dataset datatune/LogiQA2.0                                open
+[09:39:17]   [              ok] NRC VAD lexicon                                           /home/hbutt/e-steer-assets/NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt (valence=8, arousal=8, dominance=8 contrast pairs)
+[09:39:17]   cost: <= 16,623,616 generated tokens over 19 conditions; 9.2-23.1 GPU-h at the ASSUMED 200-500 tok/s (unmeasured); default budget is 10 SU/week
+[09:39:17] loading Qwen/Qwen3-8B (bfloat16) ...
+[09:39:46]   loaded on cuda in 29s
+[09:39:46] stage: features
+[09:39:50] SAE reconstruction (fraction of variance explained) by hooked layer: {'16': 0.6113342642784119, '17': 0.6433089375495911, '18': 0.5426252484321594} (configured layer 17; the SAE's true hook point should score highest)
+[09:39:52] feature identification: 8 task descriptions, label source = nrc-vad
+[09:39:57]   valence: 9 stable latents from 64 rows
+[09:40:01]   arousal: 6 stable latents from 64 rows
+[09:40:06]   dominance: 6 stable latents from 64 rows
+[09:40:06] direction cosines: {'valence~arousal': 0.35617631673812866, 'valence~dominance': 0.12853370606899261, 'arousal~dominance': 0.7523147463798523}; shared latents: {'valence~arousal': 4, 'valence~dominance': 2, 'arousal~dominance': 4}
+[09:40:06] stage: calibrate (alpha)
+[09:43:16]   calib [1/31] neutral                  AVR=0.984 187s
+[09:46:16]   calib [2/31] a0.05_valence_+9         AVR=1.000 179s
+[09:49:10]   calib [3/31] a0.05_valence_-9         AVR=1.000 174s
+[09:52:32]   calib [4/31] a0.05_arousal_+9         AVR=0.969 202s
+[09:55:32]   calib [5/31] a0.05_arousal_-9         AVR=0.984 180s
+[09:58:36]   calib [6/31] a0.05_dominance_+9       AVR=0.969 184s
+[10:01:37]   calib [7/31] a0.05_dominance_-9       AVR=1.000 181s
+[10:01:37]   alpha=0.05: min AVR at |delta|=9 = 0.969 (unsteered 0.984)
+[10:04:32]   calib [8/31] a0.1_valence_+9          AVR=0.984 174s
+[10:07:08]   calib [9/31] a0.1_valence_-9          AVR=0.984 156s
+[10:10:16]   calib [10/31] a0.1_arousal_+9          AVR=0.984 189s
+[10:13:08]   calib [11/31] a0.1_arousal_-9          AVR=0.984 171s
+[10:16:00]   calib [12/31] a0.1_dominance_+9        AVR=0.984 173s
+[10:19:16]   calib [13/31] a0.1_dominance_-9        AVR=0.984 196s
+[10:19:16]   alpha=0.1: min AVR at |delta|=9 = 0.984 (unsteered 0.984)
+[10:22:33]   calib [14/31] a0.2_valence_+9          AVR=0.984 197s
+[10:25:13]   calib [15/31] a0.2_valence_-9          AVR=0.984 160s
+[10:28:18]   calib [16/31] a0.2_arousal_+9          AVR=1.000 185s
+[10:31:06]   calib [17/31] a0.2_arousal_-9          AVR=0.984 168s
+[10:34:04]   calib [18/31] a0.2_dominance_+9        AVR=0.984 179s
+[10:37:25]   calib [19/31] a0.2_dominance_-9        AVR=1.000 201s
+[10:37:25]   alpha=0.2: min AVR at |delta|=9 = 0.984 (unsteered 0.984)
+[10:41:11]   calib [20/31] a0.4_valence_+9          AVR=0.719 226s
+[10:45:15]   calib [21/31] a0.4_valence_-9          AVR=0.906 244s
+[10:49:13]   calib [22/31] a0.4_arousal_+9          AVR=0.953 239s
+[10:51:42]   calib [23/31] a0.4_arousal_-9          AVR=0.984 148s
+[10:54:50]   calib [24/31] a0.4_dominance_+9        AVR=0.953 188s
+[10:58:54]   calib [25/31] a0.4_dominance_-9        AVR=0.859 244s
+[10:58:54]   alpha=0.4: min AVR at |delta|=9 = 0.719 (unsteered 0.984)
+[11:02:57]   calib [26/31] a0.8_valence_+9          AVR=0.000 244s
+[11:07:01]   calib [27/31] a0.8_valence_-9          AVR=0.000 244s
+[11:11:05]   calib [28/31] a0.8_arousal_+9          AVR=0.016 244s
+[11:15:08]   calib [29/31] a0.8_arousal_-9          AVR=0.984 244s
+[11:19:12]   calib [30/31] a0.8_dominance_+9        AVR=0.094 244s
+[11:23:16]   calib [31/31] a0.8_dominance_-9        AVR=0.281 244s
+[11:23:16]   alpha=0.8: min AVR at |delta|=9 = 0.000 (unsteered 0.984)
+[11:23:16]   chosen alpha = 0.2
+[11:23:16] stage: llm (alpha=0.2)
+[11:38:54] [logiqa]        neutral (1/19) AVR=0.953 TSR=0.730  938s  182 tok/s
+[11:54:09] [logiqa]     valence_-9 (2/19) AVR=0.950 TSR=0.687  915s  179 tok/s
+[12:08:54] [logiqa]     valence_-6 (3/19) AVR=0.963 TSR=0.713  884s  178 tok/s
+[12:23:28] [logiqa]     valence_-3 (4/19) AVR=0.970 TSR=0.720  874s  178 tok/s
+[12:39:13] [logiqa]     valence_+3 (5/19) AVR=0.960 TSR=0.733  945s  177 tok/s
+[12:54:40] [logiqa]     valence_+6 (6/19) AVR=0.957 TSR=0.720  928s  176 tok/s
+[13:11:01] [logiqa]     valence_+9 (7/19) AVR=0.967 TSR=0.673  981s  175 tok/s
+[13:25:42] [logiqa]     arousal_-9 (8/19) AVR=0.973 TSR=0.697  882s  173 tok/s
+[23:54:40] run dir: /home/hbutt/e-steer-assets/results/logiqa-8b-full-1024  profile=logiqa-1024  stages=['llm', 'validation', 'report']
+[23:54:40] hardware: NVIDIA L40S, 47.7 GB, compute capability 8.9, native bf16: True, RAM 541 GB
+[23:54:40]   qwen3-8b    bfloat16  needs  21.0 GB  (fits in 47.7 GB)
+[23:54:40]   -> qwen3-8b / bfloat16 / batch 16  [paper's model]
+[23:54:40] model: Qwen/Qwen3-8B (bfloat16), layer 17, SAE Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50, batch 16, tier qwen3-8b
+[23:54:43] loading Qwen/Qwen3-8B (bfloat16) ...
+[23:55:22]   loaded on cuda in 39s
+[23:55:22] stage: llm (alpha=0.2)
+[00:09:43] [logiqa]     arousal_-6 (9/19) AVR=0.970 TSR=0.737  859s  167 tok/s
+[00:25:19] [logiqa]     arousal_-3 (10/19) AVR=0.957 TSR=0.693  936s  166 tok/s
+[00:42:05] [logiqa]     arousal_+3 (11/19) AVR=0.960 TSR=0.723  1006s  163 tok/s
+[00:58:44] [logiqa]     arousal_+6 (12/19) AVR=0.940 TSR=0.703  999s  164 tok/s
+[01:15:28] [logiqa]     arousal_+9 (13/19) AVR=0.950 TSR=0.693  1004s  163 tok/s
+[01:32:00] [logiqa]   dominance_-9 (14/19) AVR=0.943 TSR=0.733  992s  162 tok/s
+[01:48:08] [logiqa]   dominance_-6 (15/19) AVR=0.963 TSR=0.720  968s  162 tok/s
+[02:04:01] [logiqa]   dominance_-3 (16/19) AVR=0.953 TSR=0.723  954s  163 tok/s
+[02:19:33] [logiqa]   dominance_+3 (17/19) AVR=0.960 TSR=0.693  932s  163 tok/s
+[02:34:08] [logiqa]   dominance_+6 (18/19) AVR=0.970 TSR=0.710  875s  164 tok/s
+[02:49:32] [logiqa]   dominance_+9 (19/19) AVR=0.960 TSR=0.693  924s  165 tok/s
+[02:49:32] stage: validation (Sec. 5.6)
+[02:49:34] validation: original latents
+[02:57:26] [logiqa]        neutral (1/19) AVR=0.980 TSR=0.787  471s  165 tok/s
+[03:04:43] [logiqa]     valence_-9 (2/19) AVR=0.967 TSR=0.733  436s  165 tok/s
+[03:12:19] [logiqa]     valence_-6 (3/19) AVR=0.980 TSR=0.760  456s  165 tok/s
+[03:19:40] [logiqa]     valence_-3 (4/19) AVR=0.973 TSR=0.787  442s  165 tok/s
+[03:27:30] [logiqa]     valence_+3 (5/19) AVR=0.973 TSR=0.787  470s  165 tok/s
+[03:35:30] [logiqa]     valence_+6 (6/19) AVR=0.953 TSR=0.747  480s  165 tok/s
+[03:44:07] [logiqa]     valence_+9 (7/19) AVR=0.987 TSR=0.753  517s  164 tok/s
+[03:51:16] [logiqa]     arousal_-9 (8/19) AVR=0.973 TSR=0.747  429s  164 tok/s
+[10:12:22] run dir: /home/hbutt/e-steer-assets/results/logiqa-8b-full-1024  profile=logiqa-1024  stages=['validation', 'report']
+[10:12:22] hardware: NVIDIA L40S, 47.7 GB, compute capability 8.9, native bf16: True, RAM 541 GB
+[10:12:22]   qwen3-8b    bfloat16  needs  21.0 GB  (fits in 47.7 GB)
+[10:12:22]   -> qwen3-8b / bfloat16 / batch 16  [paper's model]
+[10:12:22] model: Qwen/Qwen3-8B (bfloat16), layer 17, SAE Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50, batch 16, tier qwen3-8b
+[10:12:24] loading Qwen/Qwen3-8B (bfloat16) ...
+[10:12:56]   loaded on cuda in 32s
+[10:12:56] stage: validation (Sec. 5.6)
+[10:12:58] validation: original latents
+[10:19:38] [logiqa]     arousal_-6 (9/19) AVR=0.987 TSR=0.847  397s  177 tok/s
+[10:27:13] [logiqa]     arousal_-3 (10/19) AVR=0.973 TSR=0.787  455s  172 tok/s
+[10:34:52] [logiqa]     arousal_+3 (11/19) AVR=0.980 TSR=0.767  459s  171 tok/s
+[10:43:10] [logiqa]     arousal_+6 (12/19) AVR=0.960 TSR=0.787  498s  168 tok/s
+[10:51:18] [logiqa]     arousal_+9 (13/19) AVR=0.967 TSR=0.740  488s  168 tok/s
+[10:58:53] [logiqa]   dominance_-9 (14/19) AVR=0.973 TSR=0.800  454s  167 tok/s
+[11:06:21] [logiqa]   dominance_-6 (15/19) AVR=0.973 TSR=0.800  448s  168 tok/s
+[11:14:22] [logiqa]   dominance_-3 (16/19) AVR=0.967 TSR=0.787  481s  167 tok/s
+[11:22:05] [logiqa]   dominance_+3 (17/19) AVR=0.967 TSR=0.780  463s  167 tok/s
+[11:29:11] [logiqa]   dominance_+6 (18/19) AVR=0.980 TSR=0.760  426s  168 tok/s
+[11:36:31] [logiqa]   dominance_+9 (19/19) AVR=0.967 TSR=0.740  440s  169 tok/s
+[11:36:31] validation: random latents
+[11:44:20] [logiqa]        neutral (1/19) AVR=0.980 TSR=0.787  467s  168 tok/s
+[11:50:26] [logiqa]     valence_-9 (2/19) AVR=0.967 TSR=0.733  366s  166 tok/s
+[11:56:41] [logiqa]     valence_-6 (3/19) AVR=0.980 TSR=0.760  375s  165 tok/s
+[12:03:58] [logiqa]     valence_-3 (4/19) AVR=0.980 TSR=0.760  436s  165 tok/s
+[12:11:55] [logiqa]     valence_+3 (5/19) AVR=0.960 TSR=0.807  477s  166 tok/s
+[12:20:20] [logiqa]     valence_+6 (6/19) AVR=0.967 TSR=0.727  505s  166 tok/s
+[12:29:12] [logiqa]     valence_+9 (7/19) AVR=0.940 TSR=0.753  533s  167 tok/s
+[12:37:29] [logiqa]     arousal_-9 (8/19) AVR=0.960 TSR=0.733  497s  166 tok/s
+[12:44:46] [logiqa]     arousal_-6 (9/19) AVR=0.987 TSR=0.773  437s  167 tok/s
+[12:52:39] [logiqa]     arousal_-3 (10/19) AVR=0.960 TSR=0.753  473s  167 tok/s
+[13:00:29] [logiqa]     arousal_+3 (11/19) AVR=0.967 TSR=0.800  470s  167 tok/s
+[13:07:38] [logiqa]     arousal_+6 (12/19) AVR=0.987 TSR=0.760  429s  167 tok/s
+[13:15:22] [logiqa]     arousal_+9 (13/19) AVR=0.987 TSR=0.767  464s  167 tok/s
+[13:22:21] [logiqa]   dominance_-9 (14/19) AVR=0.980 TSR=0.760  419s  167 tok/s
+[13:29:50] [logiqa]   dominance_-6 (15/19) AVR=0.980 TSR=0.807  449s  167 tok/s
+[13:37:30] [logiqa]   dominance_-3 (16/19) AVR=0.960 TSR=0.800  460s  167 tok/s
+[13:45:34] [logiqa]   dominance_+3 (17/19) AVR=0.967 TSR=0.820  484s  167 tok/s
+[13:53:18] [logiqa]   dominance_+6 (18/19) AVR=0.973 TSR=0.787  464s  168 tok/s
+[14:01:39] [logiqa]   dominance_+9 (19/19) AVR=0.953 TSR=0.787  501s  167 tok/s
+[14:01:39] validation: half latents
+[14:09:28] [logiqa]        neutral (1/19) AVR=0.980 TSR=0.787  468s  167 tok/s
+[14:17:40] [logiqa]     valence_-9 (2/19) AVR=0.933 TSR=0.727  492s  166 tok/s
+[14:24:37] [logiqa]     valence_-6 (3/19) AVR=0.960 TSR=0.767  418s  165 tok/s
+[14:31:53] [logiqa]     valence_-3 (4/19) AVR=0.980 TSR=0.793  436s  165 tok/s
+[14:39:34] [logiqa]     valence_+3 (5/19) AVR=0.980 TSR=0.773  461s  165 tok/s
+[14:48:20] [logiqa]     valence_+6 (6/19) AVR=0.947 TSR=0.773  527s  166 tok/s
+[14:57:31] [logiqa]     valence_+9 (7/19) AVR=0.920 TSR=0.733  551s  166 tok/s
+[15:04:19] [logiqa]     arousal_-9 (8/19) AVR=0.973 TSR=0.767  407s  166 tok/s
+[15:11:35] [logiqa]     arousal_-6 (9/19) AVR=0.973 TSR=0.780  437s  166 tok/s
+[15:19:03] [logiqa]     arousal_-3 (10/19) AVR=0.960 TSR=0.787  447s  166 tok/s
+[15:26:37] [logiqa]     arousal_+3 (11/19) AVR=0.973 TSR=0.807  455s  166 tok/s
+[15:34:16] [logiqa]     arousal_+6 (12/19) AVR=0.940 TSR=0.787  458s  166 tok/s
+[15:42:20] [logiqa]     arousal_+9 (13/19) AVR=0.953 TSR=0.727  485s  166 tok/s
+[15:50:07] [logiqa]   dominance_-9 (14/19) AVR=0.953 TSR=0.620  467s  166 tok/s
+[15:57:50] [logiqa]   dominance_-6 (15/19) AVR=0.980 TSR=0.773  463s  166 tok/s
+[16:05:49] [logiqa]   dominance_-3 (16/19) AVR=0.973 TSR=0.773  478s  166 tok/s
+[16:12:48] [logiqa]   dominance_+3 (17/19) AVR=0.980 TSR=0.773  419s  167 tok/s
+[16:20:14] [logiqa]   dominance_+6 (18/19) AVR=0.973 TSR=0.787  447s  167 tok/s
+[16:27:17] [logiqa]   dominance_+9 (19/19) AVR=0.987 TSR=0.773  423s  167 tok/s
+[16:27:17] stage: report
+[16:27:19] wrote /home/hbutt/e-steer-assets/results/logiqa-8b-full-1024/REPORT.md
+[16:27:19] measured generation throughput: 167 tok/s (3,739,800 tokens)
+[16:27:19] done

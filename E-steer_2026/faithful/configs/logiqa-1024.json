@@ -1,0 +1,5 @@
+{
+  "tasks": {"logiqa": 300},
+  "agent_datasets": {},
+  "max_new_tokens": {"logiqa": 1024}
+}

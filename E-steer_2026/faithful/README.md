@@ -10,11 +10,14 @@ paper's **LogiQA 2.0 / HumanEval / MATH / TinyStories / HarmBench** tasks, **lat
 The parent folder's `steer.py` is kept untouched as a **clearly labeled baseline**: a 0.5B-model, regression-based,
 5-question proof-of-concept. Its results are *not* comparable with anything produced here.
 
-> **Status — read this first.** Nothing in this folder has been run on a GPU or with Qwen3-8B / Qwen3-1.7B. What *has* been
-> verified (on a laptop): 15 model-free unit tests, and a smoke run of the real pipeline code with Qwen3-0.6B and a
-> random, untrained SAE (see [Verification status](#7-verification-status)). That proves the plumbing, not the science.
+> **Status — read this first.** The Qwen3-8B LogiQA sweep and all three latent-validation controls completed on DSMLP.
+> See the [verified results and interpretation](results/logiqa-8b-full-1024/README.md), including the original report,
+> figures, per-question scores, and run configuration. This is a partial replication, with documented substitutions.
+> The wider benchmark and agent experiments remain separate from this completed LogiQA run.
 > Several components are substitutions or reconstructions (next section); the job **refuses to start** until you
 > acknowledge each one.
+
+The [LogiQA 1024-token profile](configs/logiqa-1024.json) records the sample size and generation limit for the completed run.
 
 ## 1. Fidelity matrix
 
@@ -209,5 +212,5 @@ results_long.csv   figures/*.png   REPORT.md   (tables, plots, and the paper's q
 | Real-model hook test (`ESTEER_MODEL_TESTS=1`): on an actual Qwen3-0.6B block output the hook adds exactly `alpha*||h||*delta/delta_max*u` and is fully removed afterwards | laptop CPU | pass |
 | Smoke run: preflight → features → llm (all 5 tasks, 7 conditions) → validation (3 variants) → report, Qwen3-0.6B + random SAE, 40-60-token generations | laptop CPU, ~17 min | completed, exit 0; judge JSON parsed, HumanEval/LogiQA/MATH scoring, REPORT.md and figures written. Values are meaningless (untrained SAE, tiny model, truncated outputs) |
 | Agent stage (first condition, 2 HotpotQA items; the other conditions were stopped, same code path) | laptop CPU, ~24 min/condition | completed: invalid plan → replan → execution → candidate selection → scoring all exercised. Not a measure of agent quality |
-| Qwen3-8B, Qwen-Scope SAE, any GPU/DSMLP execution, preflight network checks from a pod | **not run** | needs your DSMLP account |
-| Scientific validity of any steering result | **not assessed** | no real run exists |
+| Qwen3-8B, layer-17 Qwen-Scope SAE, LogiQA sweep and latent-validation controls | DSMLP | Completed: [run results](results/logiqa-8b-full-1024/README.md) |
+| Scientific interpretation of the LogiQA result | DSMLP | Partial replication; selected-latent controls did not consistently reproduce the reported ordering |
