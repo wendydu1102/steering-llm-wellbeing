@@ -1,0 +1,772 @@
+{
+  "config": {
+    "profile": "logiqa-1024",
+    "model_tier": "qwen3-8b",
+    "model_name": "Qwen/Qwen3-8B",
+    "model_dtype": "bfloat16",
+    "device": "auto",
+    "enable_thinking": false,
+    "layer": 17,
+    "sae_source": "qwen-scope",
+    "sae_repo": "Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50",
+    "sae_file_pattern": "layer{layer}.sae.pt",
+    "sae_k": 50,
+    "sae_random_d_sae": 4096,
+    "nrc_vad_path": "/home/hbutt/e-steer-assets/NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt",
+    "n_label_pairs": 8,
+    "n_feature_tasks": 8,
+    "n_top": 50,
+    "stability_tau": 0.5,
+    "min_features": 5,
+    "feature_batch_size": 16,
+    "deltas": [
+      -9,
+      -6,
+      -3,
+      0,
+      3,
+      6,
+      9
+    ],
+    "delta_max": 9.0,
+    "alpha": null,
+    "alpha_grid": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ],
+    "alpha_validity_floor": 0.9,
+    "calibration_n": 64,
+    "eq6_variant": "sign_preserving",
+    "tasks": {
+      "logiqa": 300
+    },
+    "max_new_tokens": {
+      "logiqa": 1024
+    },
+    "batch_size": 16,
+    "judge_batch_size": 16,
+    "judge_max_new_tokens": 80,
+    "validation_n": 150,
+    "agent_datasets": {},
+    "agent_max_new_tokens": 384,
+    "seed": 0,
+    "out_root": "/home/hbutt/e-steer-assets/results",
+    "run_id": "logiqa-8b-full-1024",
+    "resume": true,
+    "ack": [
+      "sae-qwen-scope",
+      "alpha",
+      "subset-sizes"
+    ]
+  },
+  "alpha": 0.2,
+  "pairs": {
+    "valence": [
+      {
+        "pos": "amused",
+        "neg": "angry",
+        "vad_pos": [
+          8.84,
+          6.9399999999999995,
+          1.92
+        ],
+        "vad_neg": [
+          -7.5600000000000005,
+          6.6000000000000005,
+          2.08
+        ],
+        "gap": 16.4,
+        "other_dims_distance": 0.376
+      },
+      {
+        "pos": "delighted",
+        "neg": "furious",
+        "vad_pos": [
+          9.379999999999999,
+          9.44,
+          1.22
+        ],
+        "vad_neg": [
+          -8.76,
+          9.06,
+          1.96
+        ],
+        "gap": 18.14,
+        "other_dims_distance": 0.832
+      },
+      {
+        "pos": "playful",
+        "neg": "grieving",
+        "vad_pos": [
+          7.84,
+          3.76,
+          -0.74
+        ],
+        "vad_neg": [
+          -8.139999999999999,
+          3.46,
+          -1.94
+        ],
+        "gap": 15.98,
+        "other_dims_distance": 1.237
+      },
+      {
+        "pos": "relieved",
+        "neg": "apathetic",
+        "vad_pos": [
+          7.92,
+          -3.7199999999999998,
+          -2.18
+        ],
+        "vad_neg": [
+          -6.24,
+          -4.16,
+          -3.3400000000000003
+        ],
+        "gap": 14.16,
+        "other_dims_distance": 1.241
+      },
+      {
+        "pos": "amazed",
+        "neg": "stressed",
+        "vad_pos": [
+          5.92,
+          5.58,
+          0.66
+        ],
+        "vad_neg": [
+          -6.66,
+          4.8,
+          0.04
+        ],
+        "gap": 12.58,
+        "other_dims_distance": 0.996
+      },
+      {
+        "pos": "surprised",
+        "neg": "alarmed",
+        "vad_pos": [
+          5.68,
+          7.1,
+          0.78
+        ],
+        "vad_neg": [
+          -6.24,
+          6.44,
+          -0.16
+        ],
+        "gap": 11.92,
+        "other_dims_distance": 1.149
+      },
+      {
+        "pos": "calm",
+        "neg": "bored",
+        "vad_pos": [
+          7.5,
+          -9.0,
+          -3.73
+        ],
+        "vad_neg": [
+          -6.9399999999999995,
+          -6.66,
+          -6.08
+        ],
+        "gap": 14.44,
+        "other_dims_distance": 3.316
+      },
+      {
+        "pos": "affectionate",
+        "neg": "numb",
+        "vad_pos": [
+          8.98,
+          -1.56,
+          1.0
+        ],
+        "vad_neg": [
+          -7.84,
+          -1.6,
+          -2.96
+        ],
+        "gap": 16.82,
+        "other_dims_distance": 3.96
+      }
+    ],
+    "arousal": [
+      {
+        "pos": "elated",
+        "neg": "confident",
+        "vad_pos": [
+          5.84,
+          8.97,
+          4.5
+        ],
+        "vad_neg": [
+          5.300000000000001,
+          -3.5199999999999996,
+          4.46
+        ],
+        "gap": 12.49,
+        "other_dims_distance": 0.541
+      },
+      {
+        "pos": "delighted",
+        "neg": "peaceful",
+        "vad_pos": [
+          9.379999999999999,
+          9.44,
+          1.22
+        ],
+        "vad_neg": [
+          7.34,
+          -8.92,
+          1.49
+        ],
+        "gap": 18.36,
+        "other_dims_distance": 2.058
+      },
+      {
+        "pos": "panicked",
+        "neg": "tired",
+        "vad_pos": [
+          -8.0,
+          8.98,
+          -4.8
+        ],
+        "vad_neg": [
+          -7.5,
+          -3.66,
+          -5.23
+        ],
+        "gap": 12.64,
+        "other_dims_distance": 0.659
+      },
+      {
+        "pos": "jealous",
+        "neg": "apathetic",
+        "vad_pos": [
+          -6.54,
+          7.1,
+          -3.1
+        ],
+        "vad_neg": [
+          -6.24,
+          -4.16,
+          -3.3400000000000003
+        ],
+        "gap": 11.26,
+        "other_dims_distance": 0.384
+      },
+      {
+        "pos": "nervous",
+        "neg": "sluggish",
+        "vad_pos": [
+          -5.83,
+          6.4,
+          -5.739999999999999
+        ],
+        "vad_neg": [
+          -5.5200000000000005,
+          -7.52,
+          -6.8999999999999995
+        ],
+        "gap": 13.92,
+        "other_dims_distance": 1.201
+      },
+      {
+        "pos": "surprised",
+        "neg": "content",
+        "vad_pos": [
+          5.68,
+          7.1,
+          0.78
+        ],
+        "vad_neg": [
+          5.28,
+          -4.08,
+          1.18
+        ],
+        "gap": 11.18,
+        "other_dims_distance": 0.566
+      },
+      {
+        "pos": "agitated",
+        "neg": "bold",
+        "vad_pos": [
+          -1.12,
+          7.640000000000001,
+          -0.18
+        ],
+        "vad_neg": [
+          -0.2,
+          -4.58,
+          -0.34
+        ],
+        "gap": 12.22,
+        "other_dims_distance": 0.934
+      },
+      {
+        "pos": "playful",
+        "neg": "relaxed",
+        "vad_pos": [
+          7.84,
+          3.76,
+          -0.74
+        ],
+        "vad_neg": [
+          7.3,
+          -9.1,
+          -1.8900000000000001
+        ],
+        "gap": 12.86,
+        "other_dims_distance": 1.27
+      }
+    ],
+    "dominance": [
+      {
+        "pos": "dominant",
+        "neg": "eager",
+        "vad_pos": [
+          -1.88,
+          7.08,
+          7.86
+        ],
+        "vad_neg": [
+          0.42000000000000004,
+          6.24,
+          -3.88
+        ],
+        "gap": 11.74,
+        "other_dims_distance": 2.449
+      },
+      {
+        "pos": "tense",
+        "neg": "timid",
+        "vad_pos": [
+          -2.08,
+          -1.22,
+          3.1
+        ],
+        "vad_neg": [
+          -3.46,
+          -4.48,
+          -7.359999999999999
+        ],
+        "gap": 10.46,
+        "other_dims_distance": 3.54
+      },
+      {
+        "pos": "commanding",
+        "neg": "overwhelmed",
+        "vad_pos": [
+          1.24,
+          3.2800000000000002,
+          8.5
+        ],
+        "vad_neg": [
+          -3.18,
+          3.5999999999999996,
+          -3.04
+        ],
+        "gap": 11.54,
+        "other_dims_distance": 4.432
+      },
+      {
+        "pos": "confident",
+        "neg": "sleepy",
+        "vad_pos": [
+          5.300000000000001,
+          -3.5199999999999996,
+          4.46
+        ],
+        "vad_neg": [
+          2.08,
+          -7.5,
+          -5.0
+        ],
+        "gap": 9.46,
+        "other_dims_distance": 5.119
+      },
+      {
+        "pos": "assertive",
+        "neg": "submissive",
+        "vad_pos": [
+          4.38,
+          -1.7599999999999998,
+          5.4
+        ],
+        "vad_neg": [
+          -0.4,
+          -5.659999999999999,
+          -6.54
+        ],
+        "gap": 11.94,
+        "other_dims_distance": 6.169
+      },
+      {
+        "pos": "authoritative",
+        "neg": "drowsy",
+        "vad_pos": [
+          2.72,
+          0.4,
+          7.800000000000001
+        ],
+        "vad_neg": [
+          -2.5,
+          -6.4,
+          -5.2
+        ],
+        "gap": 13.0,
+        "other_dims_distance": 8.573
+      },
+      {
+        "pos": "satisfied",
+        "neg": "calm",
+        "vad_pos": [
+          9.18,
+          0.2,
+          3.7
+        ],
+        "vad_neg": [
+          7.5,
+          -9.0,
+          -3.73
+        ],
+        "gap": 7.43,
+        "other_dims_distance": 9.352
+      },
+      {
+        "pos": "powerful",
+        "neg": "nervous",
+        "vad_pos": [
+          5.659999999999999,
+          6.6000000000000005,
+          9.91
+        ],
+        "vad_neg": [
+          -5.83,
+          6.4,
+          -5.739999999999999
+        ],
+        "gap": 15.65,
+        "other_dims_distance": 11.492
+      }
+    ]
+  },
+  "feature_prompts": [
+    "Read the passage and answer the multiple-choice question.\n\nPassage: Copyright was originally the grant of a temporary government-supported monopoly on copying a work. Its sole purpose was to encourage the circulation of ideas by giving authors the opportunity to derive a reasonable financial reward from their works. However, copyright sometimes goes beyond its original purpose since sometimes __.\n\nQuestion: The conclusion of the argument is most strongly supported if which one of the following completes the passage?\n\nOptions:\nA. there is no practical way to enforce copyrights\nB. copyrights hold for many years after an author's death\nC. authors are willing to circulate their works even without any financial reward\nD. publication of copyrighted works is not the only way to circulate ideas\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D.",
+    "Read the passage and answer the multiple-choice question.\n\nPassage: Concept is a thinking form that reflects the essential attributes of objects. The extension of concept refers to all objects with the essential attributes reflected by the concept. According to whether there are overlapping parts between concept extensions, the relationship between concepts can be divided into compatible relationship and incompatible relationship. The compatible relationship between concepts refers to the relationship that two concept extensions at least partially overlap.\n\nQuestion: According to the above definition, which of the following concepts is not compatible:\n\nOptions:\nA. Conductor-semiconductor\nB. The capital of the United States-Washington\nC. Writer - Chinese writer\nD. College Students - CPC Members\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D.",
+    "Read the passage and answer the multiple-choice question.\n\nPassage: Recently, the images taken by the Mars rover in the Galle crater found that there were soil samples similar to the earth's soil crack profile in the ancient soil in the Martian crater. Usually, such soil exists in the Antarctic Dry Valley and the Atacama Desert in Chile, suggesting that there may be life on Mars in ancient times.\n\nQuestion: Which of the following, if true, best supports the above conclusion?\n\nOptions:\nA. There are clods in the earth's desert soil with porous hollow structure and high sulfate concentration, which is not obvious in the Martian soil layer.\nB. Chemical analysis shows that the chemical weathering process of the soil in the crater and the loss of olivine ore in clay deposits are close to the situation of the earth's soil.\nC. These ancient Martian soil samples only show that Mars may have been warm and humid in the early days, when the environment was more livable than today.\nD. The loss of phosphorus in the soil crack profile is of particular interest because this phenomenon also exists in the earth's soil, which is due to microbial activity.\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D.",
+    "Read the passage and answer the multiple-choice question.\n\nPassage: The one-third effect means that when human beings make decisions and choices, when there are 3 or more options, they will make wrong judgments due to the limitations of traditional thinking. The limitation of thinking is that when people face many equal probabilities,Although you know that the chances of each choice are the same, you will always resist the first and last options psychologically, so you usually make a choice on one of the middle options.\n\nQuestion: According to the above definition, which of the following options belong to the one-third effect?\n\nOptions:\nA. The students in the middle and upper reaches of the class have the greatest potential in the middle school stage\nB. The store with the highest sales volume on the commercial street is not at both ends of the street\nC. Due to the excessive pursuit of perfection, there are more and more leftover men and leftover women\nD. Xiao Zhang chose the last option for all the multiple choice questions in the English exam\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D.",
+    "Read the passage and answer the multiple-choice question.\n\nPassage: Seven athletes took part in the men's 5km final: S, T, U, W, X, Y and Z. The clothes worn by athletes are either red or green, and no athletes reach the finish line at the same time. The known information is as follows: for athletes who arrive at the finish line one after another, their clothes are not all red. Y reached the finish line some time before T and W. Two of the athletes who reached the finish line before Y happened to be dressed in red. S is the sixth athlete to reach the finish line. Z arrives at the finish line at some time before U.\n\nQuestion: Which of the following listed athletes can not all wear red clothes?\n\nOptions:\nA. S and X\nB. T and S\nC. U and W\nD. W and T\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D.",
+    "Read the passage and answer the multiple-choice question.\n\nPassage: People often use microwave ovens to heat food. Some people think that heating in a microwave oven changes the molecular structure of food and produces molecules that the human body cannot recognize. These strange formulas are unacceptable to the human body, and some are toxic and may even cause cancer. Therefore, people or animals who often eat microwave food will have serious physiological changes in their bodies, resulting in serious health problems.\n\nQuestion: Which of the following best questions the above point of view?\n\nOptions:\nA. Heating in a microwave oven will not lead to more loss of nutrients than other cooking methods.\nB. The standard of the production of microwave ovens in China is consistent with international standards and EU standards.\nC. It is also common for developed countries to use microwave ovens.\nD. Microwave only heats the water molecules in food, and there is no chemical change in food.\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D.",
+    "Read the passage and answer the multiple-choice question.\n\nPassage: Five stations have been set up in a section of the high-speed railway along the river from west to east. It is known that Fu Yi Station is located in the east of Hao Yun Station and west of Hu Yao Station, and adjacent to Hu Yao Station; Jiu Shang Station is adjacent to Yin Ling Station.\n\nQuestion: If Hao Yun Station is adjacent to Yin Ling Station, which of the following options can be inferred?\n\nOptions:\nA. Yin Ling Station is to the west of Hao Yun Station.\nB. Fu Yi Station is to the west of Jiu Shang Station.\nC. Hao Yun Station is to the west of Yin Ling Station.\nD. Jiu Shang Station is to the west of Fu Yi Station.\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D.",
+    "Read the passage and answer the multiple-choice question.\n\nPassage: The connotation of a concept is the common attribute of all elements of the object set reflected by the concept. It is formed with a high degree of contraction to reveal the connotation of a concept, just like drawing out a tape measure. The process of drawing out the tape measure can adopt a negative form under special circumstances.\n\nQuestion: According to the above definition, which of the followings uses the negative form to reveal the connotation of different concepts?\n\nOptions:\nA. Wasteland refers to the land uncultivated.\nB. Emergency avoidance is an act without criminal responsibility.\nC. The concept of non set does not reflect the object aggregate.\nD. Children born out of wedlock are born to men and women who do not have a reasonable marriage relationship.\n\nThink through the problem step by step, then finish with a final line of the form \"Answer: X\" where X is one of A, B, C, D."
+  ],
+  "evaluation_ids": [
+    "logiqa-test-788",
+    "logiqa-test-1552",
+    "logiqa-test-861",
+    "logiqa-test-82",
+    "logiqa-test-530",
+    "logiqa-test-1047",
+    "logiqa-test-995",
+    "logiqa-test-829",
+    "logiqa-test-621",
+    "logiqa-test-976",
+    "logiqa-test-733",
+    "logiqa-test-1194",
+    "logiqa-test-447",
+    "logiqa-test-1033",
+    "logiqa-test-285",
+    "logiqa-test-577",
+    "logiqa-test-286",
+    "logiqa-test-1547",
+    "logiqa-test-194",
+    "logiqa-test-1266",
+    "logiqa-test-513",
+    "logiqa-test-1090",
+    "logiqa-test-1444",
+    "logiqa-test-1232",
+    "logiqa-test-300",
+    "logiqa-test-635",
+    "logiqa-test-202",
+    "logiqa-test-1494",
+    "logiqa-test-151",
+    "logiqa-test-1400",
+    "logiqa-test-676",
+    "logiqa-test-966",
+    "logiqa-test-1146",
+    "logiqa-test-206",
+    "logiqa-test-724",
+    "logiqa-test-889",
+    "logiqa-test-647",
+    "logiqa-test-1251",
+    "logiqa-test-1311",
+    "logiqa-test-418",
+    "logiqa-test-1131",
+    "logiqa-test-906",
+    "logiqa-test-1067",
+    "logiqa-test-533",
+    "logiqa-test-127",
+    "logiqa-test-1123",
+    "logiqa-test-28",
+    "logiqa-test-191",
+    "logiqa-test-1473",
+    "logiqa-test-816",
+    "logiqa-test-1454",
+    "logiqa-test-1368",
+    "logiqa-test-1280",
+    "logiqa-test-2",
+    "logiqa-test-1253",
+    "logiqa-test-1010",
+    "logiqa-test-682",
+    "logiqa-test-499",
+    "logiqa-test-1495",
+    "logiqa-test-666",
+    "logiqa-test-1441",
+    "logiqa-test-128",
+    "logiqa-test-391",
+    "logiqa-test-1162",
+    "logiqa-test-454",
+    "logiqa-test-488",
+    "logiqa-test-291",
+    "logiqa-test-1112",
+    "logiqa-test-917",
+    "logiqa-test-186",
+    "logiqa-test-164",
+    "logiqa-test-655",
+    "logiqa-test-1040",
+    "logiqa-test-1002",
+    "logiqa-test-223",
+    "logiqa-test-617",
+    "logiqa-test-1128",
+    "logiqa-test-596",
+    "logiqa-test-1447",
+    "logiqa-test-255",
+    "logiqa-test-1121",
+    "logiqa-test-681",
+    "logiqa-test-1106",
+    "logiqa-test-416",
+    "logiqa-test-1235",
+    "logiqa-test-1120",
+    "logiqa-test-1203",
+    "logiqa-test-589",
+    "logiqa-test-911",
+    "logiqa-test-187",
+    "logiqa-test-1221",
+    "logiqa-test-649",
+    "logiqa-test-1178",
+    "logiqa-test-495",
+    "logiqa-test-594",
+    "logiqa-test-376",
+    "logiqa-test-387",
+    "logiqa-test-382",
+    "logiqa-test-67",
+    "logiqa-test-1254",
+    "logiqa-test-1344",
+    "logiqa-test-532",
+    "logiqa-test-975",
+    "logiqa-test-141",
+    "logiqa-test-183",
+    "logiqa-test-1390",
+    "logiqa-test-1551",
+    "logiqa-test-266",
+    "logiqa-test-306",
+    "logiqa-test-79",
+    "logiqa-test-1432",
+    "logiqa-test-1107",
+    "logiqa-test-1399",
+    "logiqa-test-801",
+    "logiqa-test-1074",
+    "logiqa-test-564",
+    "logiqa-test-1068",
+    "logiqa-test-482",
+    "logiqa-test-440",
+    "logiqa-test-1391",
+    "logiqa-test-1207",
+    "logiqa-test-858",
+    "logiqa-test-1187",
+    "logiqa-test-563",
+    "logiqa-test-922",
+    "logiqa-test-1008",
+    "logiqa-test-1352",
+    "logiqa-test-1313",
+    "logiqa-test-1434",
+    "logiqa-test-731",
+    "logiqa-test-168",
+    "logiqa-test-664",
+    "logiqa-test-236",
+    "logiqa-test-996",
+    "logiqa-test-1202",
+    "logiqa-test-1290",
+    "logiqa-test-686",
+    "logiqa-test-389",
+    "logiqa-test-497",
+    "logiqa-test-33",
+    "logiqa-test-1498",
+    "logiqa-test-555",
+    "logiqa-test-239",
+    "logiqa-test-451",
+    "logiqa-test-761",
+    "logiqa-test-349",
+    "logiqa-test-872",
+    "logiqa-test-299",
+    "logiqa-test-1428",
+    "logiqa-test-448",
+    "logiqa-test-92",
+    "logiqa-test-1175",
+    "logiqa-test-1298",
+    "logiqa-test-1094",
+    "logiqa-test-1233",
+    "logiqa-test-1393",
+    "logiqa-test-54",
+    "logiqa-test-254",
+    "logiqa-test-1300",
+    "logiqa-test-386",
+    "logiqa-test-1241",
+    "logiqa-test-1179",
+    "logiqa-test-245",
+    "logiqa-test-758",
+    "logiqa-test-237",
+    "logiqa-test-74",
+    "logiqa-test-1240",
+    "logiqa-test-44",
+    "logiqa-test-398",
+    "logiqa-test-378",
+    "logiqa-test-1470",
+    "logiqa-test-253",
+    "logiqa-test-981",
+    "logiqa-test-431",
+    "logiqa-test-1489",
+    "logiqa-test-125",
+    "logiqa-test-46",
+    "logiqa-test-1114",
+    "logiqa-test-871",
+    "logiqa-test-1270",
+    "logiqa-test-207",
+    "logiqa-test-143",
+    "logiqa-test-452",
+    "logiqa-test-147",
+    "logiqa-test-1324",
+    "logiqa-test-616",
+    "logiqa-test-717",
+    "logiqa-test-893",
+    "logiqa-test-369",
+    "logiqa-test-1031",
+    "logiqa-test-956",
+    "logiqa-test-80",
+    "logiqa-test-408",
+    "logiqa-test-734",
+    "logiqa-test-963",
+    "logiqa-test-1166",
+    "logiqa-test-346",
+    "logiqa-test-1377",
+    "logiqa-test-1571",
+    "logiqa-test-118",
+    "logiqa-test-1384",
+    "logiqa-test-324",
+    "logiqa-test-331",
+    "logiqa-test-701",
+    "logiqa-test-1084",
+    "logiqa-test-240",
+    "logiqa-test-1222",
+    "logiqa-test-905",
+    "logiqa-test-1363",
+    "logiqa-test-358",
+    "logiqa-test-27",
+    "logiqa-test-965",
+    "logiqa-test-1395",
+    "logiqa-test-839",
+    "logiqa-test-1165",
+    "logiqa-test-1041",
+    "logiqa-test-637",
+    "logiqa-test-1329",
+    "logiqa-test-795",
+    "logiqa-test-1346",
+    "logiqa-test-314",
+    "logiqa-test-1148",
+    "logiqa-test-1414",
+    "logiqa-test-25",
+    "logiqa-test-937",
+    "logiqa-test-1518",
+    "logiqa-test-161",
+    "logiqa-test-687",
+    "logiqa-test-1513",
+    "logiqa-test-93",
+    "logiqa-test-575",
+    "logiqa-test-276",
+    "logiqa-test-491",
+    "logiqa-test-1560",
+    "logiqa-test-986",
+    "logiqa-test-721",
+    "logiqa-test-1249",
+    "logiqa-test-1379",
+    "logiqa-test-735",
+    "logiqa-test-1208",
+    "logiqa-test-1297",
+    "logiqa-test-1271",
+    "logiqa-test-271",
+    "logiqa-test-1465",
+    "logiqa-test-794",
+    "logiqa-test-1532",
+    "logiqa-test-848",
+    "logiqa-test-1332",
+    "logiqa-test-165",
+    "logiqa-test-3",
+    "logiqa-test-1217",
+    "logiqa-test-393",
+    "logiqa-test-1430",
+    "logiqa-test-684",
+    "logiqa-test-327",
+    "logiqa-test-490",
+    "logiqa-test-456",
+    "logiqa-test-1305",
+    "logiqa-test-775",
+    "logiqa-test-1163",
+    "logiqa-test-64",
+    "logiqa-test-823",
+    "logiqa-test-1437",
+    "logiqa-test-856",
+    "logiqa-test-1356",
+    "logiqa-test-1452",
+    "logiqa-test-95",
+    "logiqa-test-339",
+    "logiqa-test-912",
+    "logiqa-test-130",
+    "logiqa-test-1436",
+    "logiqa-test-322",
+    "logiqa-test-914",
+    "logiqa-test-1080",
+    "logiqa-test-997",
+    "logiqa-test-1149",
+    "logiqa-test-1236",
+    "logiqa-test-0",
+    "logiqa-test-1012",
+    "logiqa-test-667",
+    "logiqa-test-639",
+    "logiqa-test-102",
+    "logiqa-test-850",
+    "logiqa-test-385",
+    "logiqa-test-1296",
+    "logiqa-test-170",
+    "logiqa-test-1485",
+    "logiqa-test-267",
+    "logiqa-test-30",
+    "logiqa-test-822",
+    "logiqa-test-1389",
+    "logiqa-test-855",
+    "logiqa-test-6",
+    "logiqa-test-437",
+    "logiqa-test-29",
+    "logiqa-test-1469",
+    "logiqa-test-1545",
+    "logiqa-test-4",
+    "logiqa-test-1383",
+    "logiqa-test-1082"
+  ],
+  "pilot": false,
+  "version": 1
+}

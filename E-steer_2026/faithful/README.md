@@ -19,6 +19,28 @@ The parent folder's `steer.py` is kept untouched as a **clearly labeled baseline
 
 The [LogiQA 1024-token profile](configs/logiqa-1024.json) records the sample size and generation limit for the completed run.
 
+## CAA steering comparison
+
+This project also compares SAE steering with a contrastive activation addition (CAA) direction estimator on LogiQA. For each of valence, arousal and dominance, we average the high-minus-low residual activation differences directly, normalize the direction, and apply the same layer-17 intervention schedule and alpha of 0.2 used in the SAE replication. A shuffled control reverses half the label pairs. This tests the direction estimator at matched steering settings.
+
+The completed Qwen3-8B experiment evaluates the same 300 questions across 37 unique extension conditions, including a shared neutral baseline. The saved neutral records match the previous SAE run exactly.
+
+| Strong positive steering (+9) | SAE accuracy | CAA accuracy | Shuffled accuracy |
+|---|---:|---:|---:|
+| Valence | 67.3% | 69.7% | 57.3% |
+| Arousal | 69.3% | 57.7% | 48.7% |
+| Dominance | 69.3% | 71.0% | 68.3% |
+
+CAA did not exceed the 73.0% unsteered baseline anywhere in the sweep. At arousal +9, CAA scored 11.7 percentage points below SAE, with a paired difference that remains significant after Holm correction across 108 exploratory comparisons. Answer validity also fell from 95.0% under SAE to 87.0% under CAA. Shuffled controls caused substantial losses, so accuracy changes alone do not establish an emotion-specific mechanism. Alpha was calibrated for SAE, and only one shuffled control was evaluated per dimension.
+
+See the [full analysis and limitations](results/caa-full/README.md), [accuracy and validity figure](results/caa-full/comparison.png), and [experiment instructions](CAA.md). Recompute the archived comparison from this directory with NumPy installed:
+
+```bash
+python analyze_caa.py results/caa-full
+```
+
+The CAA implementation and analysis were developed with ChatGPT/Codex assistance. The GPU runs were executed by the team.
+
 ## 1. Fidelity matrix
 
 `faithful` = matches the paper · `interpretation` = paper silent/ambiguous, our documented choice · `substituted` = the

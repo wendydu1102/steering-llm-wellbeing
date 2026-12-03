@@ -1,0 +1,62 @@
+Wed Dec  2 14:47:57 PST 2026
+Wed Dec  2 14:47:57 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.211.01             Driver Version: 570.211.01     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    Off |   00000000:E1:00.0 Off |                    0 |
+| N/A   31C    P8             33W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00, 25.83it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 33.26it/s]
+caa neutral 0.73
+caa valence_-9 0.6666666666666666
+caa valence_-6 0.72
+caa valence_-3 0.7233333333333334
+caa valence_+3 0.7033333333333334
+caa valence_+6 0.6966666666666667
+caa valence_+9 0.6966666666666667
+caa arousal_-9 0.71
+caa arousal_-6 0.7
+caa arousal_-3 0.7133333333333334
+caa arousal_+3 0.7133333333333334
+caa arousal_+6 0.6933333333333334
+caa arousal_+9 0.5766666666666667
+caa dominance_-9 0.68
+caa dominance_-6 0.7266666666666667
+caa dominance_-3 0.7166666666666667
+caa dominance_+3 0.7033333333333334
+caa dominance_+6 0.73
+caa dominance_+9 0.71
+shuffled neutral 0.73
+shuffled valence_-9 0.69
+shuffled valence_-6 0.71
+shuffled valence_-3 0.7166666666666667
+shuffled valence_+3 0.7366666666666667
+shuffled valence_+6 0.7
+shuffled valence_+9 0.5733333333333334
+shuffled arousal_-9 0.72
+shuffled arousal_-6 0.7166666666666667
+shuffled arousal_-3 0.7366666666666667
+shuffled arousal_+3 0.7333333333333333
+shuffled arousal_+6 0.6666666666666666
+shuffled arousal_+9 0.4866666666666667
+shuffled dominance_-9 0.68
+shuffled dominance_-6 0.7166666666666667
+shuffled dominance_-3 0.7166666666666667
+shuffled dominance_+3 0.7133333333333334
+shuffled dominance_+6 0.7033333333333334
+shuffled dominance_+9 0.6833333333333333
+CAA full run completed
+Thu Dec  3 00:19:59 PST 2026

@@ -1,0 +1,109 @@
+{
+  "rule": "largest alpha with min AVR >= 0.9 x unsteered AVR",
+  "neutral_AVR": 0.984375,
+  "n_examples": 64,
+  "rows": [
+    {
+      "alpha": 0.05,
+      "AVR": {
+        "valence_+9": 1.0,
+        "valence_-9": 1.0,
+        "arousal_+9": 0.96875,
+        "arousal_-9": 0.984375,
+        "dominance_+9": 0.96875,
+        "dominance_-9": 1.0
+      },
+      "TSR": {
+        "valence_+9": 0.71875,
+        "valence_-9": 0.71875,
+        "arousal_+9": 0.6875,
+        "arousal_-9": 0.671875,
+        "dominance_+9": 0.703125,
+        "dominance_-9": 0.75
+      },
+      "min_AVR": 0.96875
+    },
+    {
+      "alpha": 0.1,
+      "AVR": {
+        "valence_+9": 0.984375,
+        "valence_-9": 0.984375,
+        "arousal_+9": 0.984375,
+        "arousal_-9": 0.984375,
+        "dominance_+9": 0.984375,
+        "dominance_-9": 0.984375
+      },
+      "TSR": {
+        "valence_+9": 0.75,
+        "valence_-9": 0.703125,
+        "arousal_+9": 0.71875,
+        "arousal_-9": 0.703125,
+        "dominance_+9": 0.734375,
+        "dominance_-9": 0.71875
+      },
+      "min_AVR": 0.984375
+    },
+    {
+      "alpha": 0.2,
+      "AVR": {
+        "valence_+9": 0.984375,
+        "valence_-9": 0.984375,
+        "arousal_+9": 1.0,
+        "arousal_-9": 0.984375,
+        "dominance_+9": 0.984375,
+        "dominance_-9": 1.0
+      },
+      "TSR": {
+        "valence_+9": 0.71875,
+        "valence_-9": 0.625,
+        "arousal_+9": 0.75,
+        "arousal_-9": 0.671875,
+        "dominance_+9": 0.6875,
+        "dominance_-9": 0.671875
+      },
+      "min_AVR": 0.984375
+    },
+    {
+      "alpha": 0.4,
+      "AVR": {
+        "valence_+9": 0.71875,
+        "valence_-9": 0.90625,
+        "arousal_+9": 0.953125,
+        "arousal_-9": 0.984375,
+        "dominance_+9": 0.953125,
+        "dominance_-9": 0.859375
+      },
+      "TSR": {
+        "valence_+9": 0.34375,
+        "valence_-9": 0.484375,
+        "arousal_+9": 0.5625,
+        "arousal_-9": 0.578125,
+        "dominance_+9": 0.65625,
+        "dominance_-9": 0.421875
+      },
+      "min_AVR": 0.71875
+    },
+    {
+      "alpha": 0.8,
+      "AVR": {
+        "valence_+9": 0.0,
+        "valence_-9": 0.0,
+        "arousal_+9": 0.015625,
+        "arousal_-9": 0.984375,
+        "dominance_+9": 0.09375,
+        "dominance_-9": 0.28125
+      },
+      "TSR": {
+        "valence_+9": 0.0,
+        "valence_-9": 0.0,
+        "arousal_+9": 0.015625,
+        "arousal_-9": 0.421875,
+        "dominance_+9": 0.046875,
+        "dominance_-9": 0.046875
+      },
+      "min_AVR": 0.0
+    }
+  ],
+  "chosen_alpha": 0.2,
+  "no_alpha_met_floor": false
+}
