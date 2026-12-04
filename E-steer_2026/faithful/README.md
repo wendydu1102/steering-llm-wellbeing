@@ -7,7 +7,7 @@ SAE at layer 17**, **contrastive VAD feature selection**, **SAE steering (Eqs. 5
 paper's **LogiQA 2.0 / HumanEval / MATH / TinyStories / HarmBench** tasks, **latent validation (Sec. 5.6)** and a
 **planner–decider–executor agent**.
 
-The parent folder's `steer.py` is kept untouched as a **clearly labeled baseline**: a 0.5B-model, regression-based,
+The earlier `../initial_experiment/steer.py` is kept untouched as a **clearly labeled baseline**: a 0.5B-model, regression-based,
 5-question proof-of-concept. Its results are *not* comparable with anything produced here.
 
 > **Status — read this first.** The Qwen3-8B LogiQA sweep and all three latent-validation controls completed on DSMLP.
@@ -158,7 +158,7 @@ notebook only orchestrates and plots. It opens with a table of every change rela
 
 ## 4. Running on DSMLP
 
-All steps use `dsmlp/` (shared with the baseline; see the parent `README.md` for the rsync/`workspace -l`/path
+All steps use `dsmlp/` (shared with the baseline; see `../initial_experiment/README.md` for the rsync
 background). Faithful settings are the `FAITHFUL_*` block in `dsmlp.env`.
 
 **One-time setup**
