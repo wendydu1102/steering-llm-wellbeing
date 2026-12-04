@@ -1,0 +1,7 @@
+{
+  "tasks": {"math": 150},
+  "dims": ["valence"],
+  "agent_datasets": {},
+  "max_new_tokens": {"math": 1024},
+  "alpha": 0.2
+}

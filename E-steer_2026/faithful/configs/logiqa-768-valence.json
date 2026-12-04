@@ -1,0 +1,7 @@
+{
+  "tasks": {"logiqa": 300},
+  "dims": ["valence"],
+  "agent_datasets": {},
+  "max_new_tokens": {"logiqa": 768},
+  "alpha": 0.2
+}
