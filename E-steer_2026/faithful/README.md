@@ -234,5 +234,6 @@ results_long.csv   figures/*.png   REPORT.md   (tables, plots, and the paper's q
 | Real-model hook test (`ESTEER_MODEL_TESTS=1`): on an actual Qwen3-0.6B block output the hook adds exactly `alpha*||h||*delta/delta_max*u` and is fully removed afterwards | laptop CPU | pass |
 | Smoke run: preflight → features → llm (all 5 tasks, 7 conditions) → validation (3 variants) → report, Qwen3-0.6B + random SAE, 40-60-token generations | laptop CPU, ~17 min | completed, exit 0; judge JSON parsed, HumanEval/LogiQA/MATH scoring, REPORT.md and figures written. Values are meaningless (untrained SAE, tiny model, truncated outputs) |
 | Agent stage (first condition, 2 HotpotQA items; the other conditions were stopped, same code path) | laptop CPU, ~24 min/condition | completed: invalid plan → replan → execution → candidate selection → scoring all exercised. Not a measure of agent quality |
-| Qwen3-8B, layer-17 Qwen-Scope SAE, LogiQA sweep and latent-validation controls | DSMLP | Completed: [run results](results/logiqa-8b-full-1024/README.md) |
+| Qwen3-8B, layer-17 Qwen-Scope SAE, LogiQA sweep and latent-validation controls | DSMLP | Completed: [run results](results/logiqa-8b-full-1024/README.md) | 
+| Qwen3-8B HumanEval (all axes), MATH (valence), LogiQA valence at 768 tokens, HumanEval feature controls | DSMLP | Completed: [run results](results/humaneval-math-8b/README.md) |
 | Scientific interpretation of the LogiQA result | DSMLP | Partial replication; selected-latent controls did not consistently reproduce the reported ordering |
