@@ -26,6 +26,6 @@ fi
 source '__VENV_DIR__/bin/activate'
 pip install -q -r '__PROJECT_DIR_ON_DSMLP__/requirements-dsmlp.txt'
 
-cd '__PROJECT_DIR_ON_DSMLP__'
+cd '__PROJECT_DIR_ON_DSMLP__/initial_experiment'
 python -u steer.py --device cuda --out-dir '__OUT_DIR__'
 python -u report.py --out-dir '__OUT_DIR__'

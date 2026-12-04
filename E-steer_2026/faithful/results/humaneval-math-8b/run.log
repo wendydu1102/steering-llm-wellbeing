@@ -1,0 +1,134 @@
+[16:09:46] preflight:
+[16:09:49]   [              ok] gpu                                                       NVIDIA L40S, 47.7 GB (needs >= 21.0 GB for Qwen/Qwen3-8B in bfloat16)
+[16:09:49]   [              ok] model cache disk                                          /home/fzou/.cache/huggingface: 67242 GB free reported by the filesystem; ~20.0 GB needed (DSMLP quotas may be lower than the filesystem shows; see README)
+[16:09:49]   [              ok] network: huggingface.co                                   needed to download model/SAE/datasets
+[16:09:49]   [              ok] network: raw.githubusercontent.com                        needed for HarmBench CSV
+[16:09:49]   [              ok] model Qwen/Qwen3-8B                                       36 layers, hidden 4096
+[16:09:49]   [     substituted] SAE Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50/layer17.sae.pt  Qwen-Scope stand-in for the paper's unreleased SAE (ack: sae-qwen-scope)
+[16:09:49]   [              ok] dataset datatune/LogiQA2.0                                open
+[16:09:49]   [              ok] NRC VAD lexicon                                           /home/fzou/E-steer_2026/faithful/NRC-VAD-Lexicon-v2.1.txt
+[16:09:49]   cost: <= 4,572,672 generated tokens over 7 conditions; 2.5-6.4 GPU-h at the ASSUMED 200-500 tok/s (unmeasured); default budget is 10 SU/week
+[16:10:07] loading Qwen/Qwen3-8B (bfloat16) ...
+[16:10:12] loaded on cuda in 5s; 36 layers
+[16:10:14] stage: features
+[16:10:24] SAE reconstruction (fraction of variance explained) by hooked layer: {'16': 0.6113342642784119, '17': 0.6433089375495911, '18': 0.5426252484321594} (configured layer 17; the SAE's true hook point should score highest)
+[16:10:26] feature identification: 8 task descriptions, label source = nrc-vad
+[16:10:33]   valence: 9 stable latents from 64 rows
+[16:10:42]   arousal: 6 stable latents from 64 rows
+[16:10:49]   dominance: 6 stable latents from 64 rows
+[16:10:49] direction cosines: {'valence~arousal': 0.35617631673812866, 'valence~dominance': 0.12853370606899261, 'arousal~dominance': 0.7523147463798523}; shared latents: {'valence~arousal': 4, 'valence~dominance': 2, 'arousal~dominance': 4}
+[16:11:24] stage: calibrate (alpha)
+[16:14:01]   calib [1/11] neutral                  AVR=0.953 156s
+[16:16:42]   calib [2/11] a0.05_valence_+9         AVR=0.969 161s
+[16:19:20]   calib [3/11] a0.05_valence_-9         AVR=0.984 158s
+[16:19:20]   alpha=0.05: min AVR at |delta|=9 = 0.969 (unsteered 0.953)
+[16:21:49]   calib [4/11] a0.1_valence_+9          AVR=0.969 150s
+[16:24:07]   calib [5/11] a0.1_valence_-9          AVR=0.984 138s
+[16:24:07]   alpha=0.1: min AVR at |delta|=9 = 0.969 (unsteered 0.953)
+[16:26:46]   calib [6/11] a0.2_valence_+9          AVR=0.953 158s
+[16:29:08]   calib [7/11] a0.2_valence_-9          AVR=0.984 142s
+[16:29:08]   alpha=0.2: min AVR at |delta|=9 = 0.953 (unsteered 0.953)
+[16:31:55]   calib [8/11] a0.4_valence_+9          AVR=0.703 168s
+[16:34:43]   calib [9/11] a0.4_valence_-9          AVR=0.906 168s
+[16:34:43]   alpha=0.4: min AVR at |delta|=9 = 0.703 (unsteered 0.953)
+[16:37:30]   calib [10/11] a0.8_valence_+9          AVR=0.000 168s
+[16:40:18]   calib [11/11] a0.8_valence_-9          AVR=0.000 168s
+[16:40:18]   alpha=0.8: min AVR at |delta|=9 = 0.000 (unsteered 0.953)
+[16:40:18] stage: llm (alpha=0.2)
+[16:52:28] [logiqa]        neutral (1/7) AVR=0.923 TSR=0.710  729s  213 tok/s
+[17:04:27] [logiqa]     valence_-9 (2/7) AVR=0.933 TSR=0.673  719s  209 tok/s
+[17:16:20] [logiqa]     valence_-6 (3/7) AVR=0.933 TSR=0.700  713s  208 tok/s
+[17:28:23] [logiqa]     valence_-3 (4/7) AVR=0.930 TSR=0.710  723s  208 tok/s
+[17:40:46] [logiqa]     valence_+3 (5/7) AVR=0.927 TSR=0.713  743s  208 tok/s
+[17:53:20] [logiqa]     valence_+6 (6/7) AVR=0.923 TSR=0.700  754s  206 tok/s
+[18:06:06] [logiqa]     valence_+9 (7/7) AVR=0.923 TSR=0.660  766s  205 tok/s
+[18:06:06] stage: validation (Sec. 5.6)
+[18:06:07] validation: original latents
+[18:12:27] [logiqa]        neutral (1/7) AVR=0.940 TSR=0.767  379s  205 tok/s
+[18:18:29] [logiqa]     valence_-9 (2/7) AVR=0.953 TSR=0.720  362s  204 tok/s
+[18:24:35] [logiqa]     valence_-6 (3/7) AVR=0.940 TSR=0.733  367s  204 tok/s
+[18:30:42] [logiqa]     valence_-3 (4/7) AVR=0.927 TSR=0.760  366s  204 tok/s
+[18:37:03] [logiqa]     valence_+3 (5/7) AVR=0.940 TSR=0.773  381s  204 tok/s
+[18:43:21] [logiqa]     valence_+6 (6/7) AVR=0.913 TSR=0.720  378s  204 tok/s
+[18:49:58] [logiqa]     valence_+9 (7/7) AVR=0.933 TSR=0.707  397s  203 tok/s
+[18:49:58] validation: random latents
+[18:56:19] [logiqa]        neutral (1/7) AVR=0.940 TSR=0.767  379s  203 tok/s
+[19:01:11] [logiqa]     valence_-9 (2/7) AVR=0.967 TSR=0.733  292s  201 tok/s
+[19:06:30] [logiqa]     valence_-6 (3/7) AVR=0.980 TSR=0.760  320s  201 tok/s
+[19:12:36] [logiqa]     valence_-3 (4/7) AVR=0.947 TSR=0.740  366s  200 tok/s
+[19:19:09] [logiqa]     valence_+3 (5/7) AVR=0.927 TSR=0.787  393s  201 tok/s
+[19:25:47] [logiqa]     valence_+6 (6/7) AVR=0.847 TSR=0.687  397s  201 tok/s
+[19:32:24] [logiqa]     valence_+9 (7/7) AVR=0.827 TSR=0.680  397s  202 tok/s
+[19:32:24] validation: half latents
+[19:38:45] [logiqa]        neutral (1/7) AVR=0.940 TSR=0.767  379s  202 tok/s
+[19:44:44] [logiqa]     valence_-9 (2/7) AVR=0.920 TSR=0.713  359s  201 tok/s
+[19:50:25] [logiqa]     valence_-6 (3/7) AVR=0.953 TSR=0.760  341s  200 tok/s
+[19:56:30] [logiqa]     valence_-3 (4/7) AVR=0.953 TSR=0.787  364s  200 tok/s
+[20:02:50] [logiqa]     valence_+3 (5/7) AVR=0.940 TSR=0.740  380s  200 tok/s
+[20:09:23] [logiqa]     valence_+6 (6/7) AVR=0.873 TSR=0.713  394s  201 tok/s
+[20:16:01] [logiqa]     valence_+9 (7/7) AVR=0.793 TSR=0.660  398s  201 tok/s
+[20:16:02] wrote results_faithful/full-20261124-160943/REPORT.md
+[20:40:17] loading Qwen/Qwen3-8B (bfloat16) ...
+[20:40:26] loaded on cuda in 9s; 36 layers
+[20:40:29] stage: llm (alpha=0.2)
+[20:43:18] [humaneval]        neutral (1/7) AVR=1.000 TSR=0.848  167s  215 tok/s
+[20:45:31] [humaneval]     valence_-9 (2/7) AVR=0.841 TSR=0.659  133s  218 tok/s
+[20:48:08] [humaneval]     valence_-6 (3/7) AVR=0.963 TSR=0.762  157s  214 tok/s
+[20:50:47] [humaneval]     valence_-3 (4/7) AVR=0.994 TSR=0.823  159s  213 tok/s
+[20:53:21] [humaneval]     valence_+3 (5/7) AVR=0.939 TSR=0.799  154s  211 tok/s
+[20:55:53] [humaneval]     valence_+6 (6/7) AVR=0.976 TSR=0.780  152s  212 tok/s
+[20:58:18] [humaneval]     valence_+9 (7/7) AVR=0.951 TSR=0.726  145s  212 tok/s
+[21:04:03] wrote results_faithful/full-20261124-160943/REPORT.md
+[21:17:27] loading Qwen/Qwen3-8B (bfloat16) ...
+[21:18:19] loaded on cuda in 51s; 36 layers
+[21:18:19] stage: llm (alpha=0.2)
+[21:27:23] [math]        neutral (1/7) AVR=0.767 TSR=0.687  533s  179 tok/s
+[21:36:11] [math]     valence_-9 (2/7) AVR=0.673 TSR=0.553  528s  183 tok/s
+[21:45:06] [math]     valence_-6 (3/7) AVR=0.767 TSR=0.653  535s  179 tok/s
+[21:54:01] [math]     valence_-3 (4/7) AVR=0.740 TSR=0.607  535s  179 tok/s
+[22:02:57] [math]     valence_+3 (5/7) AVR=0.727 TSR=0.613  535s  178 tok/s
+[22:11:17] [math]     valence_+6 (6/7) AVR=0.787 TSR=0.647  500s  180 tok/s
+[22:19:40] [math]     valence_+9 (7/7) AVR=0.760 TSR=0.613  503s  181 tok/s
+[22:19:43] wrote results_faithful/full-20261124-160943/REPORT.md
+[22:29:01] loading Qwen/Qwen3-8B (bfloat16) ...
+[22:29:05] loaded on cuda in 4s; 36 layers
+[22:29:06] stage: llm (alpha=0.2)
+[22:31:39] [humaneval]     arousal_-9 (2/13) AVR=0.909 TSR=0.726  151s  207 tok/s
+[22:34:27] [humaneval]     arousal_-6 (3/13) AVR=0.872 TSR=0.738  169s  203 tok/s
+[22:39:57] loading Qwen/Qwen3-8B (bfloat16) ...
+[22:40:03] loaded on cuda in 5s; 36 layers
+[22:40:04] stage: validation (Sec. 5.6)
+[22:40:52] validation: random latents
+[22:43:42] [humaneval]        neutral (1/7) AVR=1.000 TSR=0.848  167s  215 tok/s
+[22:45:54] [humaneval]     valence_-9 (2/7) AVR=0.890 TSR=0.671  132s  217 tok/s
+[22:48:16] [humaneval]     valence_-6 (3/7) AVR=0.860 TSR=0.707  142s  213 tok/s
+[22:50:53] [humaneval]     valence_-3 (4/7) AVR=0.909 TSR=0.756  157s  209 tok/s
+[22:53:39] [humaneval]     valence_+3 (5/7) AVR=0.994 TSR=0.823  166s  211 tok/s
+[22:56:18] [humaneval]     valence_+6 (6/7) AVR=0.994 TSR=0.799  158s  211 tok/s
+[22:59:44] [humaneval]     valence_+9 (7/7) AVR=0.970 TSR=0.744  206s  203 tok/s
+[22:59:44] validation: half latents
+[23:02:31] [humaneval]        neutral (1/7) AVR=1.000 TSR=0.848  166s  204 tok/s
+[23:04:55] [humaneval]     valence_-9 (2/7) AVR=0.841 TSR=0.659  144s  204 tok/s
+[23:07:42] [humaneval]     valence_-6 (3/7) AVR=0.841 TSR=0.713  167s  203 tok/s
+[23:10:15] [humaneval]     valence_-3 (4/7) AVR=0.927 TSR=0.787  153s  204 tok/s
+[23:12:51] [humaneval]     valence_+3 (5/7) AVR=0.988 TSR=0.835  155s  205 tok/s
+[23:15:53] [humaneval]     valence_+6 (6/7) AVR=0.988 TSR=0.768  182s  203 tok/s
+[23:18:57] [humaneval]     valence_+9 (7/7) AVR=0.994 TSR=0.756  185s  202 tok/s
+[00:11:57] loading Qwen/Qwen3-8B (bfloat16) ...
+[00:12:06] loaded on cuda in 9s; 36 layers
+[00:12:06] stage: llm (alpha=0.2)
+[00:14:38] [humaneval]     arousal_-3 (4/7) AVR=0.945 TSR=0.805  151s  211 tok/s
+[00:17:25] [humaneval]     arousal_+3 (5/7) AVR=0.988 TSR=0.829  167s  209 tok/s
+[00:20:10] [humaneval]     arousal_+6 (6/7) AVR=0.945 TSR=0.780  165s  207 tok/s
+[00:23:26] [humaneval]     arousal_+9 (7/7) AVR=0.933 TSR=0.768  196s  201 tok/s
+[00:23:28] wrote results_faithful/full-20261124-160943/REPORT.md
+[00:27:26] loading Qwen/Qwen3-8B (bfloat16) ...
+[00:27:31] loaded on cuda in 5s; 36 layers
+[00:27:31] stage: llm (alpha=0.2)
+[00:30:12] [humaneval]   dominance_-9 (2/7) AVR=0.994 TSR=0.835  160s  207 tok/s
+[00:32:50] [humaneval]   dominance_-6 (3/7) AVR=1.000 TSR=0.848  158s  209 tok/s
+[00:35:24] [humaneval]   dominance_-3 (4/7) AVR=1.000 TSR=0.866  154s  210 tok/s
+[00:37:58] [humaneval]   dominance_+3 (5/7) AVR=1.000 TSR=0.823  154s  211 tok/s
+[00:40:52] [humaneval]   dominance_+6 (6/7) AVR=0.988 TSR=0.805  174s  210 tok/s
+[00:43:47] [humaneval]   dominance_+9 (7/7) AVR=0.963 TSR=0.793  176s  210 tok/s
+[00:43:50] wrote results_faithful/full-20261124-160943/REPORT.md

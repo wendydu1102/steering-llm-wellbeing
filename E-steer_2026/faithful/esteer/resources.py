@@ -44,7 +44,7 @@ def estimate_cost(cfg) -> Dict[str, Any]:
     n_cond = len(conditions(cfg))
     gen = sum(n * cfg.max_new_tokens[t] for t, n in cfg.tasks.items()) * n_cond
     judge = sum(n for t, n in cfg.tasks.items() if t in ("tinystories", "harmbench")) * n_cond * cfg.judge_max_new_tokens
-    calib = cfg.calibration_n * cfg.max_new_tokens.get("logiqa", 512) * (1 + 6 * len(cfg.alpha_grid))
+    calib = cfg.calibration_n * cfg.max_new_tokens.get("logiqa", 512) * (1 + 2 * len(cfg.active_dims) * len(cfg.alpha_grid))
     valid = 3 * cfg.validation_n * cfg.max_new_tokens.get("logiqa", 512) * n_cond
     total = gen + judge + calib + valid                      # agent stage not included (needs dataset-specific counts)
     hours = [total / r / 3600 for r in ASSUMED_TOK_PER_S[::-1]]
