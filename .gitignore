@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+E-steer_2026/dsmlp/dsmlp.env
+E-steer_2026/dsmlp/run_job.sh
+E-steer_2026/dsmlp/run_faithful.sh
+results_faithful/
+Q1_report/
+E-STEER_replication_summary.pdf
