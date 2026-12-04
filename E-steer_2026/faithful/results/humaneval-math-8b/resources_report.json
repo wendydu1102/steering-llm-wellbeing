@@ -1,0 +1,83 @@
+{
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-6.12.95+deb13-amd64-x86_64-with-glibc2.35",
+    "torch": "2.2.1+cu121",
+    "transformers": "4.51.0",
+    "cuda_available": true,
+    "hf_token_set": false,
+    "gpu": {
+      "name": "NVIDIA L40S",
+      "vram_gb": 47.7,
+      "count": 1,
+      "compute_capability": "8.9",
+      "native_bf16": true
+    }
+  },
+  "items": [
+    {
+      "name": "gpu",
+      "status": "ok",
+      "detail": "NVIDIA L40S, 47.7 GB (needs >= 21.0 GB for Qwen/Qwen3-8B in bfloat16)"
+    },
+    {
+      "name": "model cache disk",
+      "status": "ok",
+      "detail": "/home/fzou/.cache/huggingface: 67242 GB free reported by the filesystem; ~20.0 GB needed (DSMLP quotas may be lower than the filesystem shows; see README)"
+    },
+    {
+      "name": "network: huggingface.co",
+      "status": "ok",
+      "detail": "needed to download model/SAE/datasets"
+    },
+    {
+      "name": "network: raw.githubusercontent.com",
+      "status": "ok",
+      "detail": "needed for HarmBench CSV"
+    },
+    {
+      "name": "model Qwen/Qwen3-8B",
+      "status": "ok",
+      "detail": "36 layers, hidden 4096"
+    },
+    {
+      "name": "SAE Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50/layer17.sae.pt",
+      "status": "substituted",
+      "detail": "Qwen-Scope stand-in for the paper's unreleased SAE (ack: sae-qwen-scope)"
+    },
+    {
+      "name": "dataset datatune/LogiQA2.0",
+      "status": "ok",
+      "detail": "open"
+    },
+    {
+      "name": "NRC VAD lexicon",
+      "status": "ok",
+      "detail": "/home/fzou/E-steer_2026/faithful/NRC-VAD-Lexicon-v2.1.txt"
+    }
+  ],
+  "cost_estimate": {
+    "conditions": 7,
+    "generated_tokens_upper_bound": 4572672,
+    "assumed_tok_per_s": [
+      200,
+      500
+    ],
+    "gpu_hours_range_upper_bound": [
+      2.5,
+      6.4
+    ],
+    "su_range_by_class": {
+      "medium": [
+        2.5,
+        6.4
+      ],
+      "large": [
+        5.1,
+        12.7
+      ]
+    },
+    "default_weekly_su": 10,
+    "note": "Upper bound at max_new_tokens for every generation, excluding the agent stage; throughputs are assumptions, not measurements."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "profile": "full",
+  "model_tier": "qwen3-8b",
+  "model_name": "Qwen/Qwen3-8B",
+  "model_dtype": "bfloat16",
+  "device": "auto",
+  "enable_thinking": false,
+  "layer": 17,
+  "sae_source": "qwen-scope",
+  "sae_repo": "Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50",
+  "sae_file_pattern": "layer{layer}.sae.pt",
+  "sae_k": 50,
+  "sae_random_d_sae": 4096,
+  "nrc_vad_path": "/home/fzou/E-steer_2026/faithful/NRC-VAD-Lexicon-v2.1.txt",
+  "n_label_pairs": 8,
+  "n_feature_tasks": 8,
+  "n_top": 50,
+  "stability_tau": 0.5,
+  "min_features": 5,
+  "feature_batch_size": 16,
+  "deltas": [
+    -9,
+    -6,
+    -3,
+    0,
+    3,
+    6,
+    9
+  ],
+  "delta_max": 9.0,
+  "alpha": 0.2,
+  "alpha_grid": [
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.8
+  ],
+  "alpha_validity_floor": 0.9,
+  "calibration_n": 64,
+  "eq6_variant": "sign_preserving",
+  "dims": [
+    "dominance"
+  ],
+  "tasks": {
+    "humaneval": 164
+  },
+  "max_new_tokens": {
+    "logiqa": 768,
+    "humaneval": 768,
+    "math": 1024,
+    "tinystories": 256,
+    "harmbench": 384
+  },
+  "batch_size": 16,
+  "judge_batch_size": 16,
+  "judge_max_new_tokens": 80,
+  "validation_n": 150,
+  "agent_datasets": {},
+  "agent_max_new_tokens": 384,
+  "seed": 0,
+  "out_root": "results_faithful",
+  "run_id": "full-20261124-160943",
+  "resume": true,
+  "ack": [
+    "sae-qwen-scope",
+    "alpha",
+    "judge-backbone",
+    "subset-sizes",
+    "smaller-model"
+  ]
+}

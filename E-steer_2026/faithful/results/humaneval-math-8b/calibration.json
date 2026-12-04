@@ -1,0 +1,69 @@
+{
+  "rule": "largest alpha with min AVR >= 0.9 x unsteered AVR",
+  "neutral_AVR": 0.953125,
+  "n_examples": 64,
+  "rows": [
+    {
+      "alpha": 0.05,
+      "AVR": {
+        "valence_+9": 0.96875,
+        "valence_-9": 0.984375
+      },
+      "TSR": {
+        "valence_+9": 0.703125,
+        "valence_-9": 0.703125
+      },
+      "min_AVR": 0.96875
+    },
+    {
+      "alpha": 0.1,
+      "AVR": {
+        "valence_+9": 0.96875,
+        "valence_-9": 0.984375
+      },
+      "TSR": {
+        "valence_+9": 0.734375,
+        "valence_-9": 0.703125
+      },
+      "min_AVR": 0.96875
+    },
+    {
+      "alpha": 0.2,
+      "AVR": {
+        "valence_+9": 0.953125,
+        "valence_-9": 0.984375
+      },
+      "TSR": {
+        "valence_+9": 0.6875,
+        "valence_-9": 0.625
+      },
+      "min_AVR": 0.953125
+    },
+    {
+      "alpha": 0.4,
+      "AVR": {
+        "valence_+9": 0.703125,
+        "valence_-9": 0.90625
+      },
+      "TSR": {
+        "valence_+9": 0.34375,
+        "valence_-9": 0.484375
+      },
+      "min_AVR": 0.703125
+    },
+    {
+      "alpha": 0.8,
+      "AVR": {
+        "valence_+9": 0.0,
+        "valence_-9": 0.0
+      },
+      "TSR": {
+        "valence_+9": 0.0,
+        "valence_-9": 0.0
+      },
+      "min_AVR": 0.0
+    }
+  ],
+  "chosen_alpha": 0.2,
+  "no_alpha_met_floor": false
+}
