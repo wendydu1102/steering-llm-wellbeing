@@ -10,7 +10,7 @@ from typing import Dict
 
 from .evaluate import cond_key, evaluate_condition, run_llm_stage
 from .features import build_directions
-from .steering import DIMS, EmotionSteering
+from .steering import EmotionSteering
 from .tasks import REGISTRY
 
 
@@ -59,7 +59,7 @@ def calibrate_alpha(bundle, cfg, directions: Dict, run_dir: str, log=print) -> f
     task, examples = calibration_examples(cfg)
     cdir = os.path.join(run_dir, "calibration")
     os.makedirs(cdir, exist_ok=True)
-    total = 1 + len(cfg.alpha_grid) * len(DIMS) * 2
+    total = 1 + len(cfg.alpha_grid) * len(cfg.active_dims) * 2
     done = 0
 
     def step(name, fp, compute):
@@ -77,7 +77,7 @@ def calibrate_alpha(bundle, cfg, directions: Dict, run_dir: str, log=print) -> f
     rows = []
     for alpha in cfg.alpha_grid:
         avr, tsr = {}, {}
-        for dim in DIMS:
+        for dim in cfg.active_dims:
             for sign in (+1, -1):
                 d = sign * cfg.delta_max
 
@@ -106,8 +106,13 @@ def calibrate_alpha(bundle, cfg, directions: Dict, run_dir: str, log=print) -> f
 
 def run_validation(bundle, sae, features: dict, cfg, alpha: float, run_dir: str, log=print) -> None:
     """Sec. 5.6: LogiQA accuracy under original / randomly selected / half-replaced latents."""
-    vcfg = dataclasses.replace(cfg, tasks={"logiqa": cfg.validation_n})
-    for variant in ("original", "random", "half"):
+    # Defaults reproduce the paper's Sec. 5.6 (LogiQA, all three variants). The two environment variables only
+    # exist to rerun the same controls on another task (e.g. ESTEER_VALIDATION_TASK=humaneval,
+    # ESTEER_VALIDATION_VARIANTS=random,half); a task other than LogiQA uses all of its items.
+    vtask = os.environ.get("ESTEER_VALIDATION_TASK", "logiqa")
+    vn = cfg.validation_n if vtask == "logiqa" else 10 ** 6
+    vcfg = dataclasses.replace(cfg, tasks={vtask: vn})
+    for variant in os.environ.get("ESTEER_VALIDATION_VARIANTS", "original,random,half").split(","):
         log(f"validation: {variant} latents")
         dirs = build_directions(sae, features, variant, seed=cfg.seed)
         bundle.steering = EmotionSteering(dirs, alpha, cfg.delta_max, cfg.eq6_variant)

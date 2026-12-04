@@ -58,6 +58,7 @@ class RunConfig:
     alpha_validity_floor: float = 0.9
     calibration_n: int = 64
     eq6_variant: str = "sign_preserving"
+    dims: Optional[List[str]] = None       # axes to sweep/calibrate; None = all of valence, arousal, dominance
 
     # --- LLM tasks (Sec. 5.2-5.4) ---
     tasks: Dict[str, int] = field(default_factory=_tasks_default)
@@ -80,6 +81,10 @@ class RunConfig:
 
     # ------------------------------------------------------------------
     @property
+    def active_dims(self) -> List[str]:
+        return list(self.dims) if self.dims else ["valence", "arousal", "dominance"]
+
+    @property
     def run_dir(self) -> str:
         return os.path.join(self.out_root, self.run_id)
 
@@ -93,6 +98,9 @@ class RunConfig:
             raise ValueError("|delta| must not exceed delta_max")
         if self.sae_source not in ("qwen-scope", "random"):
             raise ValueError("sae_source must be 'qwen-scope' or 'random'")
+        bad = set(self.dims or []) - {"valence", "arousal", "dominance"}
+        if bad:
+            raise ValueError(f"unknown dims: {sorted(bad)}")
         unknown = set(self.tasks) - {"logiqa", "humaneval", "math", "tinystories", "harmbench"}
         if unknown:
             raise ValueError(f"unknown LLM tasks: {sorted(unknown)}")

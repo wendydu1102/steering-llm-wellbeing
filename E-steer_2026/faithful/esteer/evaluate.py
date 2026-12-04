@@ -8,14 +8,13 @@ from typing import Any, Dict, List, Tuple
 
 from .judge import run_judge
 from .metrics import aggregate
-from .steering import DIMS
 from .tasks import REGISTRY
 
 
 def conditions(cfg) -> List[Tuple[str, float]]:
     """One shared neutral condition plus each dimension swept with the others at 0."""
     conds: List[Tuple[str, float]] = [("neutral", 0.0)]
-    for dim in DIMS:
+    for dim in cfg.active_dims:
         conds += [(dim, float(d)) for d in cfg.deltas if float(d) != 0]
     return conds
 
