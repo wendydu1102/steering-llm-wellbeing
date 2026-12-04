@@ -7,7 +7,7 @@
 | [`E-steer_2026/faithful/`](E-steer_2026/faithful/README.md) | **Q1 project.** Paper-faithful replication of E-STEER (Sun et al. 2026) on Qwen3-8B: the `esteer` package, notebook, tests and archived results. |
 | `E-steer_2026/dsmlp/` | Scripts for running jobs on UCSD's DSMLP GPU cluster. |
 | [`E-steer_2026/initial_experiment/`](E-steer_2026/initial_experiment/README.md) | Earlier proof of concept on a 0.5B model without an SAE (preliminary experiment in the report's appendix). Not a reproduction of the paper. |
-| [`Advice-steering_experiment/`](Advice-steering_experiment/README.md) | Contrastive-steering pilot for decision advice on Qwen2.5-0.5B (preliminary experiment in the report's appendix). |
+| [`Advice-steering_experiment/`](Advice-steering_experiment/README.md) | Contrastive-steering pilot for decision advice on Qwen2.5-0.5B (preliminary experiment for Q2). |
 
 ## Q1 results
 
