@@ -1,0 +1,6 @@
+{
+  "tasks": {"humaneval": 164},
+  "agent_datasets": {},
+  "max_new_tokens": {"humaneval": 768},
+  "alpha": 0.2
+}
