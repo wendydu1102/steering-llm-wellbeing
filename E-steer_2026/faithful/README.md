@@ -137,7 +137,7 @@ larger budget from datahub@ucsd.edu or reduce sizes with `--set`/`FAITHFUL_PROFI
 ## 3. Local checks (no GPU, no real model)
 
 ```bash
-cd Papers/E-steer_2026/faithful
+cd E-steer_2026/faithful                   # from the repository root
 pip install -r requirements.txt            # install torch yourself first
 python -m pytest tests -q                  # model-free tests: SAE, Eq. 5-7, features, parsers, metrics, agent, hardware tiers
 # plumbing smoke run (tiny Qwen3-0.6B + RANDOM SAE; results are meaningless, it only exercises the code):
@@ -163,10 +163,10 @@ background). Faithful settings are the `FAITHFUL_*` block in `dsmlp.env`.
 
 **One-time setup**
 
-1. Copy the project to DSMLP (no GitHub needed), from your laptop in `Capstone/Papers`:
-   `rsync -av --exclude='.git' --exclude='__pycache__' --exclude='.DS_Store' --exclude='results*/' E-steer_2026 <username>@dsmlp-login.ucsd.edu:~/`
-2. `ssh <username>@dsmlp-login.ucsd.edu`, then `cd ~/E-steer_2026/dsmlp && cp dsmlp.env.example dsmlp.env` and edit:
-   `DSMLP_USERNAME`, `PROJECT_DIR_ON_DSMLP` (container path, normally `/home/<username>/private/E-steer_2026`),
+1. On the DSMLP login node (`ssh <username>@dsmlp-login.ucsd.edu`), clone the repository:
+   `git clone https://github.com/wendydu1102/steering-llm-wellbeing.git`
+2. `cd ~/steering-llm-wellbeing/E-steer_2026/dsmlp && cp dsmlp.env.example dsmlp.env` and edit:
+   `DSMLP_USERNAME`, `PROJECT_DIR_ON_DSMLP` (container path, normally `/home/<username>/private/steering-llm-wellbeing/E-steer_2026`),
    `FAITHFUL_GPU_CLASS` (≥ `medium`), `FAITHFUL_ACK` (see below), optionally `FAITHFUL_NRC_VAD_PATH`.
 3. Check your storage quota (section 2).
 4. Optional, GAIA only: get access to the gated `gaia-benchmark/GAIA` dataset on Hugging Face and put a token in
@@ -179,9 +179,9 @@ if the agent stage is included, `gaia-no-tools` if GAIA is enabled. The job abor
 **Submit** (from the login node):
 
 ```bash
-cd ~/E-steer_2026/dsmlp
+cd ~/steering-llm-wellbeing/E-steer_2026/dsmlp
 bash submit_faithful.sh                     # pilot profile by default; prints the run id
-tail -f ~/E-steer_2026/results_faithful/logs/e-steer-faithful-<run_id>.log   # login-node path
+tail -f ~/steering-llm-wellbeing/E-steer_2026/results_faithful/logs/e-steer-faithful-<run_id>.log   # login-node path
 ```
 
 Recommended order: (1) `FAITHFUL_PROFILE=pilot`, stages through `report` — confirms access, shows the measured tok/s and

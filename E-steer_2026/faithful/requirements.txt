@@ -8,11 +8,14 @@
 # transformers>=4.51 is required for the Qwen3 architecture. accelerate is needed by
 # from_pretrained in this transformers version (a missing accelerate raised
 # "init_empty_weights is not defined" during local testing).
+#
+# Pinned to the versions recorded in the Q1 runs (results/caa-full/reference_sae/environment.txt: Python 3.11,
+# torch 2.2.1+cu121, numpy 1.26.4 from the DSMLP image).
 transformers==4.51.0
-accelerate>=1.0
-huggingface-hub>=0.30,<1.0
-datasets>=3.0,<4.0
+accelerate==1.15.0
+huggingface-hub==0.36.2
+datasets==3.0.0
 numpy
 matplotlib
-math-verify
+math-verify==0.9.0
 pytest
