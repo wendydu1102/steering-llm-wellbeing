@@ -45,7 +45,7 @@ set, etc.) — that scope is unchanged by the local/DSMLP adaptation below.
 ## Local run
 
 ```bash
-cd Papers/E-steer_2026
+cd E-steer_2026/initial_experiment    # from the repository root
 pip install -r requirements.txt
 python steer.py
 python report.py
@@ -76,26 +76,23 @@ below.
 
 One-time setup:
 
-1. Get this folder onto DSMLP. No GitHub is needed — copy it from your
-   laptop through the login node (these ssh-based tools don't need the
-   VPN; see
+1. Clone the repository on the DSMLP login node
+   (`ssh <username>@dsmlp-login.ucsd.edu`; see
    [Moving & Sharing Data](https://dsmlp-docs.ucsd.edu/workspaces-and-storage/moving-and-sharing-data/)):
 
    ```bash
-   # run on your laptop, from the Capstone/Papers directory
-   rsync -av --exclude='.git' --exclude='__pycache__' --exclude='.DS_Store' \
-       --exclude='results/' E-steer_2026 <username>@dsmlp-login.ucsd.edu:~/
+   git clone https://github.com/wendydu1102/steering-llm-wellbeing.git
    ```
 
    A plain `~` on the login node is your personal area, which appears
-   as `/home/<username>/private/` inside a container. So the folder above
-   is `~/E-steer_2026` on the login node and
-   `/home/<username>/private/E-steer_2026` inside the job container — the
-   latter is what `PROJECT_DIR_ON_DSMLP` must be set to. (To use a
-   course/research workspace home instead, run `workspace -l` on the login
-   node for its path and copy there; the docs describe that path form.)
-   Re-run the same `rsync` after editing code locally to sync changes.
-2. `cd Papers/E-steer_2026/dsmlp && cp dsmlp.env.example dsmlp.env`, then
+   as `/home/<username>/private/` inside a container. So the project folder
+   is `~/steering-llm-wellbeing/E-steer_2026` on the login node and
+   `/home/<username>/private/steering-llm-wellbeing/E-steer_2026` inside the
+   job container — the latter is what `PROJECT_DIR_ON_DSMLP` must be set to.
+   (To use a course/research workspace home instead, run `workspace -l` on
+   the login node for its path and clone there; the docs describe that path
+   form.) Run `git pull` in the clone to pick up later changes.
+2. `cd ~/steering-llm-wellbeing/E-steer_2026/dsmlp && cp dsmlp.env.example dsmlp.env`, then
    fill in the values marked `FILL_IN` in `dsmlp.env` — at minimum your
    DSMLP username and the absolute path where you placed the project in
    step 1. **`dsmlp.env` is git-ignored** — these are account/path-specific
@@ -105,7 +102,7 @@ Submit the job, from the DSMLP login node (`ssh <you>@dsmlp-login.ucsd.edu`):
 
 ```bash
 ssh <username>@dsmlp-login.ucsd.edu
-cd ~/E-steer_2026/dsmlp        # login-node path of the folder you copied
+cd ~/steering-llm-wellbeing/E-steer_2026/dsmlp   # login-node path of the clone
 bash submit_dsmlp.sh
 ```
 
@@ -114,7 +111,7 @@ The first run downloads the model weights into `HF_HOME_DIR` (the job sets
 cannot reach Hugging Face, copy your local `~/.cache/huggingface` model
 folder to `HF_HOME_DIR` with the same `rsync` approach instead.
 Afterwards, pull results back with:
-`rsync -av <username>@dsmlp-login.ucsd.edu:~/E-steer_2026/results ./`
+`rsync -av <username>@dsmlp-login.ucsd.edu:~/steering-llm-wellbeing/E-steer_2026/results ./`
 
 This queues a non-interactive batch job via `launch-scipy-ml.sh -B` (per
 [launch.sh Reference](https://dsmlp-docs.ucsd.edu/running-jobs/launch-sh-reference/)
@@ -153,8 +150,8 @@ corpus; see
 so a DSMLP run never overwrites the local-run `results.json` /
 `vad_sweep.png` / etc. already committed at the top of this folder.
 Logs are written to `<OUT_DIR>/e-steer-dsmlp-<timestamp>.log` (next to the
-results, so they are visible from the login node at `~/E-steer_2026/results/`
-if you rsync'd the project to `~`). They are *not* written to the container's
+results, so they are visible from the login node at
+`~/steering-llm-wellbeing/E-steer_2026/results/` if you cloned the repository into `~`). They are *not* written to the container's
 `~`, which is the workspace home — a different directory from the login node's
 `~` (the login node's `~` appears as `private/` in containers). A file on
 persistent storage survives pod deletion, while `kubectl logs` stops working

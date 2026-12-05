@@ -99,7 +99,7 @@ Greedy decoding with a fixed seed should give the same records. Small difference
 
 ## AI and Human Contributions
 
-- **AI:** Claude Code, using Claude Opus 5.5 and Sonnet 5.5, wrote nearly all code under `E-steer_2026`, including the baseline proof of concept, the paper-faithful `faithful/` package and notebook, and unit tests. It also drafted the `SCOPE_Q1.md`, and the Q1 checkpoint report and LaTeX files; looked up datasets and citation records; and proposed labeled fallbacks when paper resources were unavailable.
+- **AI:** Claude Code, using Claude Opus 5.5 and Sonnet 5.5, wrote nearly all code under `E-steer_2026`, including the baseline proof of concept, the paper-faithful `faithful/` package and notebook, and unit tests. It also drafted the Q1 checkpoint report and LaTeX files; looked up datasets and citation records; and proposed labeled fallbacks when paper resources were unavailable.
 - **Humans:** Chose the paper, research question, and reduced scope; decided on substitutions, including the public Qwen-Scope SAE and NRC-VAD labels instead of hand-picked words; ran the GPU experiments on DSMLP; reviewed the results and logs; and are responsible for the topics, sources, and contents of the report.
 - **Testing and status:** Checks included unit tests, a short end-to-end pipeline run, a test of the steering hook on the actual model, and an alpha-calibration run. The Q1 experiments listed above were completed with Qwen3-8B.
 
